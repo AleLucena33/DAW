@@ -1,7 +1,5 @@
 package es.uma.informatica.daw.paupevauarmondiga;
 
-import es.uma.informatica.daw.paupevauarmondiga.prueba.PruebaEntity;
-import es.uma.informatica.daw.paupevauarmondiga.slot.SlotEntity;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
