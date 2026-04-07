@@ -1,4 +1,6 @@
 package es.uma.informatica.daw.paupevauarmondiga.slot;
 
-public class SlotRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface SlotRepository extends JpaRepository<SlotEntity, Long> {
 }
