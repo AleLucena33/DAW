@@ -1,16 +1,37 @@
 package es.uma.informatica.daw.paupevauarmondiga.slot;
 
 import es.uma.informatica.daw.paupevauarmondiga.convocatoria.ConvocatoriaEntity;
+import es.uma.informatica.daw.paupevauarmondiga.prueba.PruebaEntity;
+import jakarta.persistence.*;
 
 import java.time.OffsetDateTime;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
+@Entity
+@Table(name = "slots")
 public class SlotEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private OffsetDateTime inicio;
+
+    @Column(nullable = false)
     private OffsetDateTime fin;
-    private Boolean eliminado;
+
+    @Column(nullable = false)
+    private Boolean eliminado = false;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "convocatoria_id", nullable = false)
     private ConvocatoriaEntity convocatoria;
+
+    @OneToMany(mappedBy = "slot")
+    private Set<PruebaEntity> pruebas = new HashSet<>();
 
     public SlotEntity() {
     }
@@ -55,6 +76,14 @@ public class SlotEntity {
         this.convocatoria = convocatoria;
     }
 
+    public Set<PruebaEntity> getPruebas() {
+        return pruebas;
+    }
+
+    public void setPruebas(Set<PruebaEntity> pruebas) {
+        this.pruebas = pruebas;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -74,7 +103,7 @@ public class SlotEntity {
                 ", inicio=" + inicio +
                 ", fin=" + fin +
                 ", eliminado=" + eliminado +
-                ", convocatoria=" + convocatoria +
+                ", convocatoriaId=" + (convocatoria == null ? "null" : convocatoria.getIdConvocatoria()) +
                 '}';
     }
 }
