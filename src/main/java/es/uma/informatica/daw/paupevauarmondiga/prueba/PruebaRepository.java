@@ -1,4 +1,6 @@
 package es.uma.informatica.daw.paupevauarmondiga.prueba;
 
-public class PruebaRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PruebaRepository extends JpaRepository<PruebaEntity, Long> {
 }
