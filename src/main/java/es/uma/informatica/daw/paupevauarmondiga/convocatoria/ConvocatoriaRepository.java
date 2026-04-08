@@ -1,4 +1,10 @@
 package es.uma.informatica.daw.paupevauarmondiga.convocatoria;
 
-public class ConvocatoriaRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface ConvocatoriaRepository extends JpaRepository<ConvocatoriaEntity, Long> {
+    // para /convocatorias/actual
+    //Optional<ConvocatoriaEntity> encontrarActual();
 }
+
