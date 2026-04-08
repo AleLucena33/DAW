@@ -24,7 +24,7 @@ public class SlotEntity {
     private OffsetDateTime fin;
 
     @Column(nullable = false)
-    private Boolean eliminado = false;
+    private boolean eliminado = false;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "convocatoria_id", nullable = false)
