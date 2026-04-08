@@ -1,28 +1,24 @@
 package es.uma.informatica.daw.paupevauarmondiga.prueba;
 
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import es.uma.informatica.daw.paupevauarmondiga.materia.MateriaEntity;
 import es.uma.informatica.daw.paupevauarmondiga.slot.SlotEntity;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+
 
 import java.util.Objects;
 
 @Entity
-@Getter
-@Setter
 @Table(name = "prueba")
 
 public class PruebaEntity {
     @Id
     private Long id;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "slot_id", referencedColumnName = "id")
     private SlotEntity slot;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "materia_id", referencedColumnName = "id")
     private MateriaEntity materia;
 
