@@ -1,18 +1,16 @@
 package es.uma.informatica.daw.paupevauarmondiga.convocatoria;
 
-import es.uma.informatica.daw.paupevauarmondiga.slot.SlotEntity;
 import jakarta.persistence.*;
 
 import java.time.OffsetDateTime;
 import java.util.Objects;
-import java.util.Set;
 
 @Entity
 @Table(name = "convocatoria")
 public class ConvocatoriaEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_convocatoria", nullable = false)
+    @Column(name = "id")
     private Long idConvocatoria;
 
     @Column(name = "nombre", nullable = false)
@@ -23,11 +21,6 @@ public class ConvocatoriaEntity {
 
     @Column(name = "fecha_fin", nullable = false)
     private OffsetDateTime fechaFin;
-
-    //1 convocatoria tiene muchos slots porque hay muchos horarios
-    //cada slot pertenece a una convocatoria
-    @OneToMany(mappedBy = "convocatoria")
-    private Set<SlotEntity> slots;
 
     public ConvocatoriaEntity() {
     }
@@ -68,7 +61,7 @@ public class ConvocatoriaEntity {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof ConvocatoriaEntity that)) return false;
-        return Objects.equals(getIdConvocatoria(), that.getIdConvocatoria());
+        return (getIdConvocatoria() != null) && Objects.equals(getIdConvocatoria(), that.getIdConvocatoria());
     }
 
     @Override

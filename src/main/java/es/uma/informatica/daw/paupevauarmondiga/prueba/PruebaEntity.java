@@ -12,16 +12,18 @@ import java.util.Objects;
 
 public class PruebaEntity {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "slot_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "slot_id", referencedColumnName = "id", nullable = false)
     private SlotEntity slot;
 
-    @ManyToOne
-    @JoinColumn(name = "materia_id", referencedColumnName = "id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "materia_id", referencedColumnName = "id", nullable = false)
     private MateriaEntity materia;
 
+    @Column(name = "eliminada", nullable = false)
     private Boolean eliminada;
 
     public PruebaEntity() {
@@ -63,7 +65,7 @@ public class PruebaEntity {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof PruebaEntity that)) return false;
-        return Objects.equals(getId(), that.getId());
+        return (getId() != null) && Objects.equals(getId(), that.getId());
     }
 
     @Override

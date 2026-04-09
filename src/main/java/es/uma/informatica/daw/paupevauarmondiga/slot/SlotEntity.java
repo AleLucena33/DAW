@@ -1,37 +1,31 @@
 package es.uma.informatica.daw.paupevauarmondiga.slot;
 
 import es.uma.informatica.daw.paupevauarmondiga.convocatoria.ConvocatoriaEntity;
-import es.uma.informatica.daw.paupevauarmondiga.prueba.PruebaEntity;
 import jakarta.persistence.*;
 
 import java.time.OffsetDateTime;
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 
 @Entity
-@Table(name = "slots")
+@Table(name = "slot")
 public class SlotEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "inicio", nullable = false)
     private OffsetDateTime inicio;
 
-    @Column(nullable = false)
+    @Column(name = "fin", nullable = false)
     private OffsetDateTime fin;
 
-    @Column(nullable = false)
-    private boolean eliminado = false;
+    @Column(name = "eliminado", nullable = false)
+    private Boolean eliminado;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "convocatoria_id", nullable = false)
+    @JoinColumn(name = "convocatoria_id", referencedColumnName = "id", nullable = false)
     private ConvocatoriaEntity convocatoria;
-
-    @OneToMany(mappedBy = "slot")
-    private Set<PruebaEntity> pruebas = new HashSet<>();
 
     public SlotEntity() {
     }
@@ -76,19 +70,11 @@ public class SlotEntity {
         this.convocatoria = convocatoria;
     }
 
-    public Set<PruebaEntity> getPruebas() {
-        return pruebas;
-    }
-
-    public void setPruebas(Set<PruebaEntity> pruebas) {
-        this.pruebas = pruebas;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof SlotEntity that)) return false;
-        return Objects.equals(getId(), that.getId());
+        return (getId() != null) && Objects.equals(getId(), that.getId());
     }
 
     @Override
